@@ -20,6 +20,7 @@ export default function ContactModal({ isOpen, onClose, defaultService }: Contac
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (defaultService) {
@@ -45,17 +46,41 @@ export default function ContactModal({ isOpen, onClose, defaultService }: Contac
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+    setErrorMsg(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "contact",
+          source: "Consultation Modal",
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          service: formData.service,
+          timeline: formData.timeline,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to submit inquiry. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error submitting inquiry. Please try again.");
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setErrorMsg(null);
     setFormData({
       name: "",
       email: "",
@@ -217,6 +242,12 @@ export default function ContactModal({ isOpen, onClose, defaultService }: Contac
                     className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-[#F7F8FA] text-foreground text-sm focus:outline-none focus:border-foreground focus:bg-white transition-colors resize-none"
                   ></textarea>
                 </div>
+
+                {errorMsg && (
+                  <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                    {errorMsg}
+                  </div>
+                )}
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-3 border-t border-border gap-4">
                   <div className="flex items-center text-xs text-muted space-x-1.5 font-mono">

@@ -18,15 +18,38 @@ export default function ContactPage() {
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate brief network submission
-    setTimeout(() => {
+    setErrorMsg(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "contact",
+          source: "Contact Page",
+          name: formData.fullName,
+          email: formData.email,
+          company: formData.company,
+          service: formData.service,
+          budget: formData.budget,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to send inquiry. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error submitting inquiry. Please try again.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
+    }
   };
 
   return (
@@ -193,6 +216,12 @@ export default function ContactPage() {
                       />
                     </div>
 
+                    {errorMsg && (
+                      <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                        {errorMsg}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -253,7 +282,7 @@ export default function ContactPage() {
 
                 <div className="flex items-center space-x-3 text-xs">
                   <Mail className="w-4 h-4 text-accent shrink-0" />
-                  <span className="font-mono text-foreground">contact@vipani.visprisca.com</span>
+                  <span className="font-mono text-foreground">contact@visprisca.com</span>
                 </div>
 
                 <div className="flex items-center space-x-3 text-xs">

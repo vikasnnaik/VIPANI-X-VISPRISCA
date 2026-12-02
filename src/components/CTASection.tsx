@@ -60,11 +60,11 @@ export default function CTASection({ onOpenContact }: CTASectionProps) {
             </button>
 
             <a
-              href="mailto:advisory@vipani.visprisca.com"
+              href="mailto:contact@visprisca.com"
               className="inline-flex items-center text-sm font-medium text-foreground hover:text-[#2563EB] transition-colors group"
             >
               <Mail className="w-4 h-4 mr-2 text-muted group-hover:text-[#2563EB]" />
-              <span>advisory@vipani.visprisca.com</span>
+              <span>contact@visprisca.com</span>
               <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>

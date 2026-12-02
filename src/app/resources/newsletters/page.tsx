@@ -64,6 +64,39 @@ const pastIssues = [
 ];
 
 export default function NewslettersPage() {
+  const [email, setEmail] = useState("");
+  const [focus, setFocus] = useState("Operations & Supply Chain");
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "newsletter",
+          email,
+          focus,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMsg(data.error || "Unable to subscribe right now. Please try again.");
+      } else {
+        setSubscribed(true);
+      }
+    } catch {
+      setErrorMsg("Network error while subscribing. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <Navbar />
@@ -117,43 +150,65 @@ export default function NewslettersPage() {
                 </div>
               </div>
 
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                <div>
-                  <label htmlFor="newsletter-email" className="block text-xs font-mono uppercase text-muted mb-1.5">
-                    Business Email
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    type="email"
-                    placeholder="alex@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-foreground focus:outline-none focus:border-accent"
-                    required
-                  />
+              {subscribed ? (
+                <div className="py-6 text-center space-y-3 bg-white rounded-lg border border-border p-5">
+                  <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
+                  <div className="text-sm font-bold text-foreground font-display">
+                    Subscription Confirmed
+                  </div>
+                  <p className="text-xs text-secondary leading-relaxed">
+                    Added <span className="font-semibold text-foreground">{email}</span> to Vipani Dispatches ({focus}).
+                  </p>
                 </div>
-                <div>
-                  <label htmlFor="newsletter-role" className="block text-xs font-mono uppercase text-muted mb-1.5">
-                    Your Focus
-                  </label>
-                  <select
-                    id="newsletter-role"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-foreground focus:outline-none focus:border-accent"
+              ) : (
+                <form className="space-y-4" onSubmit={handleSubscribe}>
+                  <div>
+                    <label htmlFor="newsletter-email" className="block text-xs font-mono uppercase text-muted mb-1.5">
+                      Business Email
+                    </label>
+                    <input
+                      id="newsletter-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="alex@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-foreground focus:outline-none focus:border-accent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="newsletter-role" className="block text-xs font-mono uppercase text-muted mb-1.5">
+                      Your Focus
+                    </label>
+                    <select
+                      id="newsletter-role"
+                      value={focus}
+                      onChange={(e) => setFocus(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-border bg-white text-sm text-foreground focus:outline-none focus:border-accent"
+                    >
+                      <option>Operations & Supply Chain</option>
+                      <option>Engineering & Software Architecture</option>
+                      <option>Founder / Executive Leadership</option>
+                      <option>Finance & Accounting</option>
+                    </select>
+                  </div>
+                  {errorMsg && (
+                    <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                      {errorMsg}
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full py-2.5 px-4 rounded-lg bg-[#101114] text-white text-xs font-mono uppercase tracking-wider hover:bg-accent transition-colors font-semibold disabled:opacity-60"
                   >
-                    <option>Operations & Supply Chain</option>
-                    <option>Engineering & Software Architecture</option>
-                    <option>Founder / Executive Leadership</option>
-                    <option>Finance & Accounting</option>
-                  </select>
-                </div>
-                <button
-                  type="button"
-                  className="w-full py-2.5 px-4 rounded-lg bg-[#101114] text-white text-xs font-mono uppercase tracking-wider hover:bg-accent transition-colors font-semibold"
-                >
-                  Subscribe to Monthly Dispatch
-                </button>
-                <p className="text-[11px] text-muted text-center">
-                  No automated promotional sequences. One-click unsubscribe at any time.
-                </p>
-              </form>
+                    {submitting ? "Subscribing..." : "Subscribe to Monthly Dispatch"}
+                  </button>
+                  <p className="text-[11px] text-muted text-center">
+                    No automated promotional sequences. One-click unsubscribe at any time.
+                  </p>
+                </form>
+              )}
             </div>
           </div>
         </section>
