@@ -1,0 +1,6 @@
+# Copy to .dev.vars (for `npm run preview`) and/or .env.local (for `npm run dev`).
+# Never commit the real files.
+NEXTJS_ENV=development
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+RESEND_FROM_EMAIL="Vipani Advisory <onboarding@resend.dev>"
+RESEND_TO_EMAIL=vikasnnaik201@gmail.com,finance@visprisca.com
