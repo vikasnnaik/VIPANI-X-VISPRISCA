@@ -8,9 +8,9 @@ import { solutionsData } from "@/data/solutions";
 import { ArrowRight, Check } from "lucide-react";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -19,8 +19,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const sol = solutionsData.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const sol = solutionsData.find((s) => s.slug === slug);
   if (!sol) return { title: "Solution Not Found | Vipani" };
   return {
     title: `${sol.title} | Business Solutions | Vipani`,
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function SolutionDetailPage({ params }: Props) {
-  const sol = solutionsData.find((s) => s.slug === params.slug);
+export default async function SolutionDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const sol = solutionsData.find((s) => s.slug === slug);
   if (!sol) notFound();
 
   return (

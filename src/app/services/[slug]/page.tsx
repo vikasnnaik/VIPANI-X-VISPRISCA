@@ -11,9 +11,9 @@ import { dashboardVideos } from "@/data/videos";
 import { ArrowRight, Check, ArrowUpRight, HelpCircle, Layers, Cpu, DollarSign, BookOpen, Database, Layout, ShieldCheck, Zap } from "lucide-react";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -22,8 +22,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const service = servicesData.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const service = servicesData.find((s) => s.slug === slug);
   if (!service) {
     return { title: "Service Not Found | Vipani" };
   }
@@ -294,8 +295,9 @@ function getServiceTheme(slug: string) {
   }
 }
 
-export default function DedicatedServicePage({ params }: Props) {
-  const service = servicesData.find((s) => s.slug === params.slug);
+export default async function DedicatedServicePage({ params }: Props) {
+  const { slug } = await params;
+  const service = servicesData.find((s) => s.slug === slug);
   if (!service) {
     notFound();
   }

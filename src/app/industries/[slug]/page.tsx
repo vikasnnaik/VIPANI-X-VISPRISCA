@@ -8,9 +8,9 @@ import { industriesData } from "@/data/industries";
 import { ArrowRight, Check } from "lucide-react";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
@@ -19,8 +19,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const ind = industriesData.find((i) => i.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const ind = industriesData.find((i) => i.slug === slug);
   if (!ind) return { title: "Industry Not Found | Vipani" };
   return {
     title: `${ind.name} Technology Solutions | Vipani`,
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function IndustryDetailPage({ params }: Props) {
-  const ind = industriesData.find((i) => i.slug === params.slug);
+export default async function IndustryDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const ind = industriesData.find((i) => i.slug === slug);
   if (!ind) notFound();
 
   return (
