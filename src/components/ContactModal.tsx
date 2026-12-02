@@ -99,6 +99,8 @@ export default function ContactModal({ isOpen, onClose, defaultService }: Contac
     "Workflow Automation & Practical AI",
     "E-commerce & B2B Ordering Systems",
     "Cloud Infrastructure & IT Consulting",
+    "Meta Ads (Facebook & Instagram)",
+    "Affiliate Marketing",
   ];
 
   return (

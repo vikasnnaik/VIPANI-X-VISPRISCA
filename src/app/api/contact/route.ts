@@ -18,7 +18,10 @@ export async function POST(req: NextRequest) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
-        { error: "Email delivery service is not configured on this server." },
+        {
+          error:
+            "Our online form is temporarily unavailable. Please email us directly at contact@visprisca.com and we'll get back to you within one business day.",
+        },
         { status: 500 }
       );
     }

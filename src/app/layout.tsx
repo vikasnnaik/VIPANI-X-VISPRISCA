@@ -8,7 +8,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Vipani | Business Technology & Digital Solutions",
   description:
-    "Vipani helps businesses grow with ERP solutions, website development, custom software, business automation, AI integrations, and IT services.",
+    "Vipani helps businesses grow with ERP solutions, website development, custom software, business automation, AI integrations, Meta ads, affiliate marketing, and IT services.",
   keywords: [
     "ERP implementation",
     "business technology",
@@ -19,6 +19,9 @@ export const metadata: Metadata = {
     "VisPrisca",
     "web development",
     "cloud consulting",
+    "Meta ads management",
+    "Facebook and Instagram ads",
+    "affiliate marketing",
   ],
   authors: [{ name: "Vipani — VisPrisca", url: "https://vipani.visprisca.com" }],
   creator: "VisPrisca",

@@ -208,6 +208,8 @@ export const solutionsData: SolutionDetail[] = [
     recommendedServices: [
       { title: "E-commerce Development", slug: "ecommerce-development" },
       { title: "Website Development", slug: "website-development" },
+      { title: "Meta Ads Management", slug: "meta-ads" },
+      { title: "Affiliate Marketing", slug: "affiliate-marketing" },
     ],
     exampleWorkflow: {
       before: "Commercial customer calls sales rep to ask for price list, waits 4 hours for quote, then emails purchase order.",

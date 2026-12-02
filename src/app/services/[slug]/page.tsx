@@ -255,6 +255,64 @@ function getServiceTheme(slug: string) {
           </div>
         ),
       };
+    case "meta-ads":
+      return {
+        color: "#1877F2",
+        bgMesh: "radial-gradient(at 10% 20%, rgba(24, 119, 242, 0.06) 0px, transparent 50%), radial-gradient(at 90% 80%, rgba(225, 48, 108, 0.04) 0px, transparent 50%)",
+        illustration: (
+          <div className="w-full h-48 bg-[#F7F8FA] rounded-xl p-4 border border-border flex flex-col justify-between font-mono text-xs">
+            <div className="flex justify-between pb-2 border-b border-border text-muted text-[10px]">
+              <span>Campaign Funnel · Facebook + Instagram</span>
+              <span className="bg-white border border-border text-[#1877F2] px-2 py-0.5 rounded text-[9px] font-semibold">Pixel + CAPI</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 my-auto text-[10px]">
+              {[
+                { stage: "Prospecting", metric: "Reach · CTR", dot: "#1877F2" },
+                { stage: "Retargeting", metric: "Leads · CPL", dot: "#E1306C" },
+                { stage: "Conversion", metric: "Sales · ROAS", dot: "#10B981" },
+              ].map((s) => (
+                <div key={s.stage} className="p-2.5 bg-white rounded-lg border border-border text-center shadow-subtle">
+                  <div className="w-2 h-2 rounded-full mx-auto mb-1" style={{ backgroundColor: s.dot }} />
+                  <span className="font-semibold text-foreground block">{s.stage}</span>
+                  <span className="text-[9px] text-muted">{s.metric}</span>
+                </div>
+              ))}
+            </div>
+            <div className="flex justify-between text-[10px] text-muted">
+              <span>Creative A/B Testing</span>
+              <span>Leads → CRM Sync</span>
+            </div>
+          </div>
+        ),
+      };
+    case "affiliate-marketing":
+      return {
+        color: "#10B981",
+        bgMesh: "radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.06) 0px, transparent 50%), radial-gradient(at 90% 80%, rgba(217, 119, 6, 0.04) 0px, transparent 50%)",
+        illustration: (
+          <div className="w-full h-48 bg-[#F7F8FA] rounded-xl p-4 border border-border flex flex-col justify-between font-mono text-xs">
+            <div className="flex justify-between pb-2 border-b border-border text-muted text-[10px]">
+              <span>Partner Attribution Flow</span>
+              <span className="bg-white border border-border text-emerald-700 px-2 py-0.5 rounded text-[9px] font-semibold">Pay-per-Result</span>
+            </div>
+            <div className="flex items-center justify-between my-auto text-[10px]">
+              {["Partner Link", "Tracked Click", "Validated Order", "Commission"].map((step, i) => (
+                <React.Fragment key={step}>
+                  <div className="px-2 py-2.5 bg-white rounded-lg border border-border text-center shadow-subtle font-semibold text-foreground">
+                    {step}
+                  </div>
+                  {i < 3 && <span className="text-muted">→</span>}
+                </React.Fragment>
+              ))}
+            </div>
+            <div className="flex justify-between text-[10px] text-muted">
+              <span>Fraud &amp; Return Checks</span>
+              <span>Automated Payouts</span>
+            </div>
+          </div>
+        ),
+      };
+    case "it-consulting":
     case "it-support":
       return {
         color: "#F2B45F",
@@ -303,7 +361,7 @@ export default async function DedicatedServicePage({ params }: Props) {
   }
 
   const theme = getServiceTheme(service.slug);
-  const matchingVideo = dashboardVideos.find((v) => v.id === service.videoDemoId) || dashboardVideos[0];
+  const matchingVideo = dashboardVideos.find((v) => v.id === service.videoDemoId);
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased flex flex-col">
@@ -509,7 +567,7 @@ export default async function DedicatedServicePage({ params }: Props) {
             {/* Service-Specific Visual Showcase */}
             <ServiceVisualShowcase slug={service.slug} />
 
-            <DashboardVideo video={matchingVideo} />
+            {matchingVideo && <DashboardVideo video={matchingVideo} />}
 
             {/* Integrated Operational Modules (if applicable) */}
             {service.modules && service.modules.length > 0 && (

@@ -34,7 +34,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          {/* All 8 Services Grid */}
+          {/* All Services Grid */}
           <div className="divide-y divide-border">
             {servicesData.map((service, index) => (
               <div
@@ -44,7 +44,7 @@ export default function ServicesPage() {
                 {/* Left Column: Number & Title */}
                 <div className="lg:col-span-4 space-y-2">
                   <div className="text-xs font-mono text-brand-600 font-semibold">
-                    Service 0{index + 1} // {service.categoryTag}
+                    Service {String(index + 1).padStart(2, "0")} // {service.categoryTag}
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-display">
                     {service.title}

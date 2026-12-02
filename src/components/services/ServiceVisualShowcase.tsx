@@ -291,6 +291,74 @@ export default function ServiceVisualShowcase({ slug }: Props) {
         </div>
       );
 
+    case "meta-ads":
+      return (
+        <div className="rounded-[28px] bg-[#0B1221] text-white p-8 sm:p-11 border border-[#1C2538] space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-blue-300">
+                Full-Funnel Campaign Architecture
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold font-display mt-1">
+                From First Impression to Tracked Sale
+              </h3>
+            </div>
+            <span className="text-[11px] font-mono text-[#94A3B8] bg-white/5 px-3 py-1 rounded-full border border-white/10">
+              Facebook · Instagram · WhatsApp
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+            {[
+              { title: "Awareness", detail: "Reels, Stories and video ads reach new audiences built from interests and lookalikes of your best customers." },
+              { title: "Consideration", detail: "Carousel and catalog ads retarget people who engaged, watched, or visited your website." },
+              { title: "Conversion", detail: "Lead forms, Click-to-WhatsApp and landing pages capture enquiries and purchases." },
+              { title: "Measurement", detail: "Pixel + Conversions API feed real leads and orders back to Meta and your reporting dashboard." },
+            ].map((item, i) => (
+              <div key={item.title} className="rounded-2xl bg-white/5 border border-white/10 p-5 space-y-2">
+                <div className="text-[11px] font-mono text-blue-300">Stage 0{i + 1}</div>
+                <div className="text-sm font-bold font-display">{item.title}</div>
+                <p className="text-[#94A3B8] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "affiliate-marketing":
+      return (
+        <div className="rounded-[28px] bg-white border border-border p-8 sm:p-11 space-y-6">
+          <div className="pb-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#059669]">
+                Performance Partner Program
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-foreground mt-1">
+                Partners Promote. Orders Are Validated. Commissions Are Paid.
+              </h3>
+            </div>
+            <span className="text-[11px] font-mono text-[#047857] bg-[#ECFDF5] px-3 py-1 rounded-full border border-emerald-200">
+              Pay Only for Results
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              { title: "Recruit & Equip Partners", desc: "Creators, publishers, coupon sites and loyal customers get unique links, codes, banners and product feeds." },
+              { title: "Track & Validate", desc: "Server-side tracking matches every click and code to real orders, reversing returns, cancellations and fraud." },
+              { title: "Reward & Scale", desc: "Automated monthly payouts, tiered commissions for top performers, and partner-level performance reporting." },
+            ].map((item, i) => (
+              <div key={item.title} className="p-5 rounded-2xl bg-[#F6FDF9] border border-emerald-200/70 space-y-2">
+                <div className="text-xs font-mono text-[#059669] font-semibold">0{i + 1}</div>
+                <div className="text-base font-bold text-foreground font-display">{item.title}</div>
+                <p className="text-xs text-[#525560] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case "it-consulting":
     case "it-support":
     default:
       return (

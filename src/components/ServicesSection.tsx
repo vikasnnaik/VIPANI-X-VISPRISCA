@@ -346,9 +346,25 @@ export default function ServicesSection({ onOpenContact }: ServicesSectionProps)
                   num: "08",
                   title: "IT Consulting & Managed Support",
                   desc: "Fractional technical advisory, vendor audits, fleet security governance, and engineering-backed SLA support.",
-                  slug: "it-support",
+                  slug: "it-consulting",
                   color: "#D97706",
                   tag: "Advisory · Escalation SLA · Audits",
+                },
+                {
+                  num: "09",
+                  title: "Meta Ads (Facebook & Instagram)",
+                  desc: "Full-funnel Facebook and Instagram campaigns with Pixel + Conversions API tracking, creative testing, and leads synced to your CRM.",
+                  slug: "meta-ads",
+                  color: "#1877F2",
+                  tag: "Leads · ROAS · Creative Testing",
+                },
+                {
+                  num: "10",
+                  title: "Affiliate & Referral Marketing",
+                  desc: "Commission-based partner programs with tracked links and coupon codes, fraud checks, and automated payouts — you pay only for real sales.",
+                  slug: "affiliate-marketing",
+                  color: "#10B981",
+                  tag: "Partners · Tracking · Payouts",
                 },
               ].map((svc) => (
                 <div

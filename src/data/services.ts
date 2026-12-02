@@ -862,4 +862,224 @@ export const servicesData: ServiceDetail[] = [
     ],
     videoDemoId: "it-consulting-overview",
   },
+  {
+    slug: "meta-ads",
+    title: "Meta Ads Management",
+    categoryTag: "Performance Marketing",
+    tagline: "Facebook and Instagram campaigns built around leads, sales, and measurable return on ad spend.",
+    heroHeadline: "Turn Facebook and Instagram ads into a predictable source of customers.",
+    heroDescription:
+      "We plan, build, run, and optimize Meta advertising campaigns across Facebook, Instagram, Messenger, and the Audience Network, with server-side tracking and reporting tied to real business outcomes rather than vanity metrics.",
+    overviewText: [
+      "Many businesses boost a few posts, see likes and reach climb, and still cannot say how many customers their ad budget actually produced. Broken pixel tracking, untested creatives, and audiences that are too broad or too narrow quietly waste spend every day.",
+      "Vipani manages Meta Ads end to end: account and Business Manager setup, Pixel and Conversions API tracking, audience strategy, creative testing, budget pacing, and clear weekly reporting. Because we also build websites, landing pages, and CRM integrations, every campaign is connected to the systems where leads and orders are actually recorded.",
+    ],
+    capabilities: [
+      {
+        title: "Account Setup & Conversion Tracking",
+        description: "A clean Business Manager structure with accurate Pixel and Conversions API (CAPI) events, so Meta's algorithm optimizes for real leads and purchases.",
+        deliverables: ["Business Manager & ad account audit", "Meta Pixel + Conversions API setup", "Domain verification & event prioritization", "UTM and attribution conventions"],
+      },
+      {
+        title: "Campaign Strategy & Audience Planning",
+        description: "Full-funnel campaign architecture covering prospecting, retargeting, and retention, matched to your margins and sales cycle.",
+        deliverables: ["Funnel & objective mapping", "Custom and lookalike audiences", "Advantage+ campaign configuration", "Budget allocation plan"],
+      },
+      {
+        title: "Creative Production & Testing",
+        description: "Scroll-stopping static, carousel, Reels, and Stories creatives with structured A/B testing of hooks, offers, and formats.",
+        deliverables: ["Ad copy & headline variants", "Static, carousel & video creatives", "Structured creative test matrix", "Winning-creative refresh cycle"],
+      },
+      {
+        title: "Lead Generation & CRM Integration",
+        description: "Instant Forms, Click-to-WhatsApp, and landing-page funnels with leads delivered straight into your CRM or inbox for fast follow-up.",
+        deliverables: ["Instant Form & WhatsApp lead flows", "High-converting landing pages", "CRM / Google Sheets lead sync", "Lead quality feedback loop"],
+      },
+      {
+        title: "Optimization & Transparent Reporting",
+        description: "Ongoing bid, budget, and audience optimization with a reporting dashboard that shows cost per lead, cost per acquisition, and ROAS.",
+        deliverables: ["Weekly optimization cycles", "Live performance dashboard", "Monthly strategy review", "Scaling & budget recommendations"],
+      },
+    ],
+    benefits: [
+      {
+        title: "Spend Tied to Real Outcomes",
+        description: "Accurate server-side tracking means you can see which campaigns produce leads and sales, not just impressions and clicks.",
+      },
+      {
+        title: "Faster Learning, Less Wasted Budget",
+        description: "Structured creative and audience testing finds what works quickly and shuts down what doesn't before it drains the budget.",
+      },
+      {
+        title: "Ads, Website, and CRM Under One Team",
+        description: "No finger-pointing between an ad agency and a web developer — landing pages, tracking, and lead routing are handled together.",
+      },
+    ],
+    useCases: [
+      {
+        industry: "Local Services & Clinics",
+        scenario: "Appointment enquiries depend on word of mouth and the calendar has unpredictable gaps.",
+        solution: "Location-targeted lead campaigns with Instant Forms and Click-to-WhatsApp ads, with leads routed straight to the front desk.",
+        outcome: "A steady, trackable flow of appointment enquiries with a clear cost per booking.",
+      },
+      {
+        industry: "E-commerce & D2C Brands",
+        scenario: "Ads drive traffic, but purchase tracking is unreliable and it is unclear which products and creatives actually sell.",
+        solution: "Conversions API setup, catalog-based Advantage+ shopping campaigns, and dynamic retargeting of product viewers and cart abandoners.",
+        outcome: "Reliable ROAS reporting and budget that shifts automatically toward the best-selling products.",
+      },
+    ],
+    deliveryProcess: [
+      { step: "01", title: "Audit & Goal Setting", description: "Reviewing your ad account, tracking, website, and past results, then agreeing on target cost per lead or ROAS." },
+      { step: "02", title: "Tracking & Funnel Setup", description: "Installing Pixel and Conversions API, building landing pages or lead forms, and connecting lead delivery." },
+      { step: "03", title: "Creative & Campaign Launch", description: "Producing the first creative batch and launching structured prospecting and retargeting campaigns." },
+      { step: "04", title: "Test & Optimize", description: "Weekly testing of creatives, audiences, and offers, cutting losers and scaling winners." },
+      { step: "05", title: "Report & Scale", description: "Monthly performance reviews and a plan for scaling budget profitably." },
+    ],
+    pricingGuidance: {
+      model: "One-Time Setup + Monthly Management Retainer",
+      description: "A one-time setup covers tracking, account structure, and the first creative batch; ongoing management is a monthly retainer. Ad spend is paid directly to Meta and stays in your own ad account.",
+      keyFactors: [
+        "Monthly ad spend and number of active campaigns",
+        "Number of creatives produced per month (static vs. video)",
+        "Landing page or funnel development required",
+        "CRM, WhatsApp, or e-commerce integrations needed",
+      ],
+      startingNote: "Free ad account and tracking audit available before any commitment.",
+    },
+    technologies: ["Meta Ads Manager", "Meta Business Suite", "Meta Pixel", "Conversions API", "Advantage+ Campaigns", "WhatsApp Business", "Google Tag Manager", "Looker Studio"],
+    faqs: [
+      {
+        question: "Who owns the ad account and the data?",
+        answer: "You do. Campaigns run inside your own Business Manager and ad account, and your payment method is billed directly by Meta. We work with partner access, so you keep full ownership if you ever change agencies.",
+      },
+      {
+        question: "What budget do I need to start?",
+        answer: "It depends on your market and goal, but you need enough daily spend for Meta's algorithm to learn — typically a budget that can generate dozens of conversions per month. We recommend a figure during the free audit.",
+      },
+      {
+        question: "How soon will I see results?",
+        answer: "Campaigns usually go through a one-to-two-week learning phase. Most businesses get a clear read on cost per lead or ROAS within the first 30 to 45 days, after which we focus on scaling what works.",
+      },
+      {
+        question: "Do you create the ad creatives as well?",
+        answer: "Yes. Copywriting and static, carousel, and short video creatives are included in management plans, and we refresh them regularly to avoid ad fatigue.",
+      },
+    ],
+    relatedResources: [
+      { title: "Automation ROI Calculator", type: "Tool", href: "/tools/automation-roi-calculator" },
+      { title: "Website Cost Estimator for Landing Pages", type: "Tool", href: "/tools/website-cost-estimator" },
+      { title: "Practical Technology Articles", type: "Article", href: "/resources/blog" },
+    ],
+  },
+  {
+    slug: "affiliate-marketing",
+    title: "Affiliate Marketing",
+    categoryTag: "Partner Growth",
+    tagline: "Launch and scale a commission-based partner program that only pays for real sales.",
+    heroHeadline: "Grow sales through partners you pay only when they deliver results.",
+    heroDescription:
+      "We design, build, and manage affiliate and referral programs — from commission structure and tracking platforms to partner recruitment, fraud checks, and payouts — so publishers, creators, and customers can sell for you on a performance basis.",
+    overviewText: [
+      "Affiliate marketing lets bloggers, coupon and comparison sites, YouTubers, Instagram creators, and even happy customers promote your products in exchange for a commission on each sale or lead. Done well, it is one of the most cost-efficient acquisition channels because you pay only for results.",
+      "Done badly, it leaks money through broken tracking, unclear terms, low-quality partners, and fraudulent conversions. Vipani sets up the full program: commission strategy, tracking and attribution, partner onboarding and creatives, fraud monitoring, and automated payouts — integrated with your website, store, or ERP.",
+    ],
+    capabilities: [
+      {
+        title: "Program Strategy & Commission Design",
+        description: "Commission models that protect your margins: percentage or fixed per sale, per lead, tiered rewards, and recurring commissions for subscriptions.",
+        deliverables: ["Margin & payout modelling", "Commission tier structure", "Program terms & policies", "Cookie window & attribution rules"],
+      },
+      {
+        title: "Tracking Platform Setup & Integration",
+        description: "Accurate click and conversion tracking on your own website or store, using a ready platform or a custom-built partner portal.",
+        deliverables: ["Affiliate platform selection & setup", "Server-side conversion tracking", "Unique links & coupon-code attribution", "Store / ERP order integration"],
+      },
+      {
+        title: "Partner Recruitment & Onboarding",
+        description: "Finding and onboarding relevant publishers, creators, and influencers, and turning loyal customers into referrers.",
+        deliverables: ["Partner prospect lists", "Outreach & recruitment campaigns", "Partner onboarding kit", "Customer referral program"],
+      },
+      {
+        title: "Creative Assets & Partner Enablement",
+        description: "Everything partners need to promote you well — banners, product feeds, copy, and regular offers.",
+        deliverables: ["Banner & social creative packs", "Product data feeds", "Promotional calendars", "Partner newsletters"],
+      },
+      {
+        title: "Fraud Monitoring, Payouts & Reporting",
+        description: "Validating conversions against real orders and returns, automating payouts, and reporting partner-level performance.",
+        deliverables: ["Conversion validation rules", "Return & cancellation reversals", "Automated payout workflows", "Partner performance dashboard"],
+      },
+    ],
+    benefits: [
+      {
+        title: "Pay Only for Results",
+        description: "Commissions are paid on validated sales or leads, so your marketing cost scales with revenue instead of running ahead of it.",
+      },
+      {
+        title: "Reach Audiences You Don't Own",
+        description: "Partners bring trusted audiences in niches, regions, and platforms that are expensive or slow to reach with paid ads alone.",
+      },
+      {
+        title: "Built on Accurate Tracking",
+        description: "Server-side tracking and order validation keep attribution honest and stop payouts for cancelled, returned, or fraudulent orders.",
+      },
+    ],
+    useCases: [
+      {
+        industry: "Online Stores & D2C Brands",
+        scenario: "Growth relies almost entirely on paid ads, and customer acquisition costs keep rising.",
+        solution: "An affiliate program with creators, coupon sites, and comparison blogs, using tracked links and creator-specific coupon codes.",
+        outcome: "A second, performance-based acquisition channel where commission is paid only on validated orders.",
+      },
+      {
+        industry: "SaaS & Subscription Businesses",
+        scenario: "Happy customers recommend the product informally, but there is no way to track or reward referrals.",
+        solution: "A referral and partner portal with recurring commissions, integrated with billing so payouts follow active subscriptions.",
+        outcome: "Word-of-mouth turned into a measurable, rewarded growth channel.",
+      },
+    ],
+    deliveryProcess: [
+      { step: "01", title: "Program Design", description: "Defining goals, commission structure, eligible products, terms, and attribution rules based on your margins." },
+      { step: "02", title: "Platform & Tracking Setup", description: "Configuring the affiliate platform or custom portal and integrating tracking with your site, store, or ERP." },
+      { step: "03", title: "Partner Recruitment", description: "Recruiting and onboarding the first set of partners with links, codes, and creative kits." },
+      { step: "04", title: "Launch & Monitor", description: "Going live, validating conversions, and monitoring for fraud and policy violations." },
+      { step: "05", title: "Optimize & Scale", description: "Rewarding top performers, adjusting commissions, and continuously expanding the partner base." },
+    ],
+    pricingGuidance: {
+      model: "Program Setup + Monthly Program Management",
+      description: "A one-time setup covers program design, tracking, and platform integration; ongoing partner recruitment and management is a monthly retainer. Partner commissions are paid separately based on actual results.",
+      keyFactors: [
+        "Off-the-shelf affiliate platform vs. custom partner portal",
+        "Integration with your store, billing system, or ERP",
+        "Number of partners to recruit and manage",
+        "Creative and promotional support required",
+      ],
+      startingNote: "Free program planning session to model commissions against your margins.",
+    },
+    technologies: ["Affiliate Tracking Platforms", "Server-Side Tracking", "Coupon & Link Attribution", "Shopify / WooCommerce", "Payment & Payout APIs", "Custom Partner Portals", "Google Tag Manager"],
+    faqs: [
+      {
+        question: "What kind of businesses benefit from affiliate marketing?",
+        answer: "Any business that sells online with a clear margin per sale or value per lead — e-commerce stores, D2C brands, SaaS products, online courses, travel, and financial or insurance lead generation are common examples.",
+      },
+      {
+        question: "How are affiliates paid?",
+        answer: "Usually a percentage of the sale or a fixed amount per sale or lead, paid out monthly after the return or cancellation window closes. Payouts can be automated through the affiliate platform or your payment provider.",
+      },
+      {
+        question: "How do you prevent fake or fraudulent conversions?",
+        answer: "Conversions are validated against real orders in your store or ERP, with rules for returns, cancellations, duplicate orders, self-referrals, and suspicious traffic patterns before any commission is approved.",
+      },
+      {
+        question: "Can you run a referral program for our existing customers too?",
+        answer: "Yes. Customer referral programs use the same tracking and payout foundation, with rewards such as discounts, store credit, or cash for each successful referral.",
+      },
+    ],
+    relatedResources: [
+      { title: "Partner Program at Vipani", type: "Overview", href: "/partners" },
+      { title: "E-commerce Development", type: "Service", href: "/services/ecommerce-development" },
+      { title: "Practical Technology Articles", type: "Article", href: "/resources/blog" },
+    ],
+  },
 ];

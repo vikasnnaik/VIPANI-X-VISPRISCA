@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import FitWordmark from "@/components/ui/FitWordmark";
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { servicesData } from "@/data/services";
 
@@ -22,8 +23,9 @@ export default function Footer({ onOpenContact }: FooterProps = {}) {
       {/* Primary Navigation & Brand Directory */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Info & Mission */}
-          <div className="lg:col-span-4 space-y-5">
+          {/* Brand Info & Mission — full-width row on top */}
+          <div className="md:col-span-2 lg:col-span-12 space-y-5 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-start pb-2">
+            <div className="lg:col-span-6 space-y-5">
             <Link href="/" className="flex items-center space-x-3 group w-fit">
               <div className="w-8 h-8 rounded-lg overflow-hidden bg-white/10 border border-white/15 flex items-center justify-center p-0.5 shrink-0">
                 <img
@@ -38,10 +40,12 @@ export default function Footer({ onOpenContact }: FooterProps = {}) {
             </Link>
 
             <p className="text-[13px] text-white/70 max-w-sm leading-relaxed">
-              Business technology, enterprise ERP systems, and custom software engineered for growing and mid-market companies. Built around your operational workflows.
+              Business technology, enterprise ERP systems, custom software, and performance marketing for growing and mid-market companies. Built around your operational workflows.
             </p>
+            </div>
 
-            <div className="pt-1 space-y-2 text-[12.5px] text-white/70">
+            <div className="lg:col-span-6 space-y-4 lg:pt-2 lg:justify-self-end">
+            <div className="space-y-2 text-[12.5px] text-white/70">
               <div className="flex items-center space-x-2">
                 <MapPin className="w-3.5 h-3.5 text-white/60 shrink-0" />
                 <span>Bengaluru, Karnataka, India · Global Delivery</span>
@@ -69,14 +73,15 @@ export default function Footer({ onOpenContact }: FooterProps = {}) {
                 <ArrowUpRight className="w-3 h-3" />
               </a>
             </div>
+            </div>
           </div>
 
-          {/* Services Column */}
-          <div className="lg:col-span-2 space-y-3.5">
+          {/* Services Column — two sub-columns so it lines up with the others */}
+          <div className="md:col-span-2 lg:col-span-6 space-y-3.5">
             <div className="text-[11px] font-semibold text-white uppercase tracking-[0.14em]">
               Services
             </div>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
               {servicesData.map((svc) => (
                 <li key={svc.slug}>
                   <Link
@@ -163,17 +168,12 @@ export default function Footer({ onOpenContact }: FooterProps = {}) {
         <div className="border-t border-white/15 w-full" />
       </div>
 
-      {/* Oversized VisPrisca Signature Wordmark */}
-      <div className="w-full overflow-hidden select-none px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24 lg:py-28">
-        <div className="mx-auto max-w-7xl text-center">
-          <div
-            className="font-display font-black uppercase tracking-[-0.06em] leading-[0.85] text-white whitespace-nowrap block text-center mx-auto transform scale-y-[1.08]"
-            style={{ fontSize: "clamp(2.85rem, 13.8vw, 192px)", color: "#FFFFFF" }}
-            aria-label="VISPRISCA"
-          >
-            VISPRISCA
-          </div>
-        </div>
+      {/* Oversized VisPrisca Signature Wordmark — always spans the full screen width */}
+      <div className="w-full select-none px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20">
+        <FitWordmark
+          text="VISPRISCA"
+          className="font-display font-black uppercase text-white leading-[0.9] tracking-[-0.06em] pr-[0.06em] scale-y-[1.08] origin-bottom"
+        />
       </div>
 
       {/* Bottom Legal & Copyright Row */}

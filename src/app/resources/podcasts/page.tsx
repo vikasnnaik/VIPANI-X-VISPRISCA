@@ -86,23 +86,23 @@ export default function PodcastsPage() {
                   {ep.description}
                 </p>
 
-                {/* Simulated Audio Player Controls */}
-                <div className="p-4 bg-[#F7F8FA] rounded-xl border border-border flex items-center space-x-4">
-                  <button
-                    className="w-10 h-10 rounded-full bg-foreground text-white flex items-center justify-center hover:bg-brand-500 transition-colors shrink-0"
-                    aria-label={`Play ${ep.title}`}
-                  >
-                    <Play className="w-4 h-4 ml-0.5" />
-                  </button>
-                  <div className="flex-1 space-y-1">
-                    <div className="h-1.5 w-full bg-border rounded-full overflow-hidden">
-                      <div className="h-full bg-foreground w-1/4 rounded-full"></div>
+                {/* Episode availability — audio is not published yet */}
+                <div className="p-4 bg-[#F7F8FA] rounded-xl border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 rounded-full bg-white border border-border flex items-center justify-center shrink-0">
+                      <Play className="w-4 h-4 ml-0.5 text-muted" />
                     </div>
-                    <div className="flex justify-between text-[10px] font-mono text-muted">
-                      <span>0:00</span>
-                      <span>{ep.duration}</span>
+                    <div>
+                      <div className="text-xs font-semibold text-foreground">Audio coming soon</div>
+                      <div className="text-[11px] text-muted">Subscribe to get this episode as soon as it&apos;s released.</div>
                     </div>
                   </div>
+                  <Link
+                    href="/resources/newsletters"
+                    className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-foreground text-white text-xs font-medium hover:bg-brand-600 transition-colors shrink-0"
+                  >
+                    Notify me
+                  </Link>
                 </div>
 
                 <div className="space-y-1 pt-2">
