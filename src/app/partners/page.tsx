@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Handshake, Cpu, Layers, CheckCircle2, ArrowRight, ShieldCheck, Network } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Partnership Program | Vipani",
   description:
-    "Collaborate with Vipani. We partner with technology vendors, independent operations consultants, and implementation agencies to deliver resilient business platforms.",
-};
+    "Partner with Vipani: technology vendors, consultants and agencies working with us to deliver ERP, software and growth projects.",
+  path: "/partners",
+});
 
 const partnerTiers = [
   {

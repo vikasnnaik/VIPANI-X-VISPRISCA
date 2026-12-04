@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { servicesData } from "@/data/services";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Business Technology Services | Vipani",
+export const metadata: Metadata = buildMetadata({
+  title: "Services: ERP, Websites, Software, Automation & Marketing | Vipani",
   description:
-    "Explore Vipani's comprehensive technology services: ERP solutions, custom software, website development, e-commerce, practical AI automation, cloud infrastructure, and IT consulting.",
-};
+    "ERP, websites, custom software, e-commerce, AI automation, cloud, UI/UX, IT consulting, Meta ads and affiliate marketing — one accountable team.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

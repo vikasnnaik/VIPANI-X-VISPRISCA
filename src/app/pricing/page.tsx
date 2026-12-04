@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { websitePackages, customServicePricingModels } from "@/data/pricing";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Pricing & Engagement Models | Vipani",
   description:
-    "Transparent pricing guidance, website packages, milestone-based software delivery, and custom scoping criteria for enterprise technology projects.",
-};
+    "How Vipani prices work: fixed-scope milestone projects, website packages, and monthly retainers for support and marketing.",
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   return (

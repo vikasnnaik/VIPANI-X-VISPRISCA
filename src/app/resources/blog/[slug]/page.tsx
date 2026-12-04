@@ -2,10 +2,19 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata, metaDescription, firstSentence, breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { blogPosts, BlogPost } from "@/data/resources";
 import { ArrowLeft, Check, ArrowRight } from "lucide-react";
+
+/** "November 2026" → "2026-11-01" (schema.org needs ISO dates). */
+function toIsoDate(value?: string): string | undefined {
+  if (!value) return undefined;
+  const d = new Date(/^\d{4}-\d{2}/.test(value) ? value : `1 ${value}`);
+  return Number.isNaN(d.getTime()) ? undefined : d.toISOString().slice(0, 10);
+}
 
 interface Props {
   params: Promise<{
@@ -23,10 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return { title: "Article Not Found | Vipani" };
-  return {
-    title: `${post.title} | Vipani Insights`,
-    description: post.summary,
-  };
+  return buildMetadata({
+    title: post.title.length > 58 ? post.title : `${post.title} | Vipani`,
+    description: metaDescription(post.summary, firstSentence(post.summary)),
+    path: `/resources/blog/${post.slug}`,
+    type: "article",
+    publishedTime: toIsoDate(post.publishedAt),
+  });
 }
 
 export default async function BlogPostReaderPage({ params }: Props) {
@@ -36,6 +48,20 @@ export default async function BlogPostReaderPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased flex flex-col">
+      <JsonLd
+        data={[
+          articleSchema({
+            title: post.title,
+            description: post.summary,
+            path: `/resources/blog/${post.slug}`,
+            datePublished: toIsoDate(post.publishedAt),
+          }),
+          breadcrumbSchema([
+            { name: "Articles", path: "/resources/blog" },
+            { name: post.title, path: `/resources/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
 
       <article className="flex-1 pt-32 pb-24 md:pt-40 md:pb-32">

@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { GraduationCap, Check, ArrowRight, BookOpen, Clock } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "SDR Training Course | Vipani Resources",
   description:
-    "An educational training curriculum for Sales Development Representatives (SDRs) navigating commercial software and B2B technology outreach.",
-};
+    "A free training curriculum for Sales Development Representatives selling business software and B2B technology.",
+  path: "/resources/sdr-course",
+});
 
 export default function SdrCoursePage() {
   const courseModules = [

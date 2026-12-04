@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { ebookGuides } from "@/data/resources";
 import { BookOpen, Check, ArrowRight, Download } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Planning E-books & Architectural Playbooks | Vipani Resources",
   description:
     "Comprehensive, vendor-neutral planning guides on ERP selection, business process automation, and corporate website architecture.",
-};
+  path: "/resources/ebooks",
+});
 
 export default function EbooksPage() {
   return (

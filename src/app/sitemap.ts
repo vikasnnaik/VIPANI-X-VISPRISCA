@@ -4,7 +4,9 @@ import { solutionsData } from "@/data/solutions";
 import { industriesData } from "@/data/industries";
 import { blogPosts } from "@/data/resources";
 
-const BASE_URL = "https://vipani.visprisca.com";
+import { SITE } from "@/lib/seo";
+
+const BASE_URL = SITE.url;
 
 const staticRoutes = [
   "",

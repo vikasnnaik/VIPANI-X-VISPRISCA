@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { industriesData } from "@/data/industries";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Customers & Industries Served | Vipani",
   description:
-    "Explore how Vipani partners with growing businesses across wholesale distribution, manufacturing, professional services, retail, and healthcare to modernize operations.",
-};
+    "How Vipani helps distributors, manufacturers, retailers, service firms and healthcare teams modernize operations and grow.",
+  path: "/customers",
+});
 
 export default function CustomersPage() {
   const businessSizes = [

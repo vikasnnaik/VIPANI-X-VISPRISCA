@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Video, Calendar, Clock, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Webinars & Technology Strategy Sessions | Vipani Resources",
   description:
     "Live and recorded technical strategy sessions on ERP migrations, business process automation, and scalable web architecture.",
-};
+  path: "/resources/webinars",
+});
 
 export default function WebinarsPage() {
   const webinars = [

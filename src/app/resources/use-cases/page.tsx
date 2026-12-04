@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ArrowRight, Check } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Operational Use Cases | Vipani Resources",
   description:
-    "Real-world business use cases structured as Problem → Solution → Implementation → Expected Outcome across inventory, billing, dispatch, and digital portals.",
-};
+    "Real business use cases — problem, solution, implementation and outcome — across inventory, billing, dispatch and portals.",
+  path: "/resources/use-cases",
+});
 
 export default function UseCasesPage() {
   const useCases = [

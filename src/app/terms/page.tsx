@@ -1,14 +1,16 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Terms of Use | Vipani — Visprisca Private Limited",
   description:
     "Terms of Use governing access to vipani.visprisca.com and business technology advisory engagements provided by Visprisca Private Limited.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   const sections = [

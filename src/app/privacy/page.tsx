@@ -1,14 +1,16 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy | Vipani — Visprisca Private Limited",
   description:
     "How Visprisca Private Limited collects, uses, and safeguards business contact information submitted through Vipani.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const sections = [

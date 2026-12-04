@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -7,11 +8,12 @@ import DashboardVideo from "@/components/videos/DashboardVideo";
 import { dashboardVideos } from "@/data/videos";
 import { ArrowRight, Check, Layers, Cpu, Database, Cloud, ShieldCheck, GitBranch } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Technology Platform & Ecosystem | Vipani",
   description:
-    "Explore Vipani's implementation ecosystem, technology capabilities, software architectures, supported stacks, and integration patterns.",
-};
+    "The technology stack, architectures and integration patterns Vipani uses to build ERP, web and custom software.",
+  path: "/platform",
+});
 
 export default function PlatformPage() {
   const techStack = [

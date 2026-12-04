@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Radio, Play, Clock, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Technology Podcasts & Audio Discussions | Vipani Resources",
   description:
-    "In-depth audio discussions exploring business software architecture, ERP implementations, and pragmatic engineering trade-offs with Vipani technical leads.",
-};
+    "Audio discussions on business software, ERP implementations and practical engineering trade-offs from the Vipani team.",
+  path: "/resources/podcasts",
+});
 
 export default function PodcastsPage() {
   const episodes = [

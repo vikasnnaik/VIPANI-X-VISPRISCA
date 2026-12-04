@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { GraduationCap, Users, Check, Calendar, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Training, Workshops & User Onboarding | Vipani Resources",
   description:
     "Role-based ERP training, user onboarding programs, administrative workshops, and operational technology education for mid-market teams.",
-};
+  path: "/resources/training",
+});
 
 export default function TrainingPage() {
   const trainingPrograms = [

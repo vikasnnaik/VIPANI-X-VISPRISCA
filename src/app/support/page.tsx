@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Clock, ShieldCheck, LifeBuoy, AlertCircle, CheckCircle2, ArrowRight, Server, Database } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Support & Maintenance SLAs | Vipani",
   description:
-    "Predictable enterprise support agreements, guaranteed response times, and preventative maintenance for production ERP and custom software platforms.",
-};
+    "Support plans with guaranteed response times and preventive maintenance for ERP, websites and custom software.",
+  path: "/support",
+});
 
 const slaTiers = [
   {

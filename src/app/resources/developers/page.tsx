@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Terminal, Code, Cpu, GitBranch, Key, Check } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Developer Documentation & API Architecture | Vipani Resources",
   description:
-    "Developer resources, REST and GraphQL integration patterns, webhook architectures, and sample payload schemas supported by Vipani implementations.",
-};
+    "REST and GraphQL integration patterns, webhook architecture and sample payloads used in Vipani implementations.",
+  path: "/resources/developers",
+});
 
 export default function DevelopersPage() {
   const apiModules = [

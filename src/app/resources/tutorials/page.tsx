@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { tutorialsList } from "@/data/resources";
 import { Check, Compass, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Step-by-Step Technical Tutorials | Vipani Resources",
   description:
     "Practical step-by-step guides on ERP inventory data preparation, role-based access design, and API webhook configurations.",
-};
+  path: "/resources/tutorials",
+});
 
 export default function TutorialsPage() {
   return (

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Tag, Calendar, CheckCircle2, AlertCircle, Wrench, Sparkles, Layers } from "lucide-react";
@@ -5,11 +7,12 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { releaseNotesData } from "@/data/resources";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Release Notes & Changelog | Vipani",
   description:
-    "Track recent platform improvements, ERP module enhancements, API releases, and bug fixes across the Vipani engineering ecosystem.",
-};
+    "Recent improvements, ERP module enhancements, API releases and fixes across the Vipani engineering ecosystem.",
+  path: "/resources/release-notes",
+});
 
 export default function ReleaseNotesPage() {
   return (

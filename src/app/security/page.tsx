@@ -1,14 +1,16 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Security & Engineering Controls | Vipani — Visprisca Private Limited",
   description:
     "Security architecture principles, data isolation practices, and engineering governance across Vipani client deliverables.",
-};
+  path: "/security",
+});
 
 export default function SecurityPage() {
   const controls = [

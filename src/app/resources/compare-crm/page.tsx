@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, X, HelpCircle, ArrowRight, ShieldCheck, Scale, Database, Layers } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "CRM Architecture Comparison | Vipani",
   description:
     "An objective architectural evaluation of CRM systems for growing companies: Cloud SaaS vs. Open-Source vs. Custom Engineered CRM.",
-};
+  path: "/resources/compare-crm",
+});
 
 interface CRMModel {
   name: string;

@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AmbientVideo from "@/components/videos/AmbientVideo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "1-Minute Video Explainers | Vipani Resources",
   description:
     "Bite-sized, one-minute video explainers covering ERP fundamentals, website tips, workflow automation, and cloud reliability.",
-};
+  path: "/resources/short-videos",
+});
 
 export default function ShortVideosPage() {
   const shortExplainers = [

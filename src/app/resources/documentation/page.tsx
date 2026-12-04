@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { BookOpen, Check, Shield, Database, Terminal, Settings } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "User & Admin Documentation | Vipani Resources",
   description:
-    "Official user guides, administrative manuals, setup checklists, and configuration documentation for systems and architectures implemented by Vipani.",
-};
+    "User guides, admin manuals, setup checklists and configuration documentation for systems implemented by Vipani.",
+  path: "/resources/documentation",
+});
 
 export default function DocumentationPage() {
   const docCategories = [

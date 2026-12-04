@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata, metaDescription, firstSentence, breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { solutionsData } from "@/data/solutions";
@@ -23,10 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sol = solutionsData.find((s) => s.slug === slug);
   if (!sol) return { title: "Solution Not Found | Vipani" };
-  return {
-    title: `${sol.title} | Business Solutions | Vipani`,
-    description: sol.description,
-  };
+  return buildMetadata({
+    title: `${sol.title} Solutions for Growing Businesses | Vipani`,
+    description: metaDescription(sol.headline, firstSentence(sol.description), sol.description),
+    path: `/solutions/${sol.slug}`,
+  });
 }
 
 export default async function SolutionDetailPage({ params }: Props) {
@@ -36,6 +39,18 @@ export default async function SolutionDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased flex flex-col">
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: sol.title,
+            serviceType: sol.title,
+            description: sol.description,
+            path: `/solutions/${sol.slug}`,
+            offers: sol.recommendedServices.map((r) => r.title),
+          }),
+          breadcrumbSchema([{ name: sol.title, path: `/solutions/${sol.slug}` }]),
+        ]}
+      />
       <Navbar />
 
       <div className="flex-1 pt-32 pb-24 md:pt-40 md:pb-32">

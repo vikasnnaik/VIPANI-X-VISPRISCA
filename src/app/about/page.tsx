@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Code, Layers, Cpu, Users, Building2, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata = {
-  title: "About Vipani | Business Technology & Digital Transformation",
+export const metadata: Metadata = buildMetadata({
+  title: "About Vipani | Business Technology Company in Bengaluru",
   description:
-    "Vipani is a business technology services company under VisPrisca, engineering enterprise ERP implementations, custom software, and digital transformation solutions.",
-};
+    "Vipani, a Visprisca company in Bengaluru, builds ERP, websites, custom software and growth marketing for businesses in India and worldwide.",
+  path: "/about",
+});
 
 const principles = [
   {

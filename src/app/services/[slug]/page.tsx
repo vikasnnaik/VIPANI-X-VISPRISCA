@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata, metaDescription, firstSentence, breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import DashboardVideo from "@/components/videos/DashboardVideo";
@@ -28,10 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) {
     return { title: "Service Not Found | Vipani" };
   }
-  return {
-    title: `${service.title} | Vipani Business Technology`,
-    description: service.heroDescription,
-  };
+  return buildMetadata({
+    title: `${service.title} Services | Vipani`,
+    description: metaDescription(firstSentence(service.heroDescription), service.tagline, service.heroDescription),
+    path: `/services/${service.slug}`,
+  });
 }
 
 // Function to provide bespoke visual identities and architectural diagrams per service
@@ -365,6 +368,22 @@ export default async function DedicatedServicePage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased flex flex-col">
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: service.title,
+            serviceType: service.categoryTag,
+            description: service.heroDescription,
+            path: `/services/${service.slug}`,
+            offers: service.capabilities.map((c) => c.title),
+          }),
+          faqSchema(service.faqs),
+          breadcrumbSchema([
+            { name: "Services", path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
 
       {/* Sticky Service In-Page Navigation: OVERVIEW · FEATURES · PLATFORM · PRICING · RESOURCES */}

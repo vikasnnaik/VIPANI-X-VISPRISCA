@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata, metaDescription, firstSentence, breadcrumbSchema, faqSchema, serviceSchema, articleSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { industriesData } from "@/data/industries";
@@ -23,10 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const ind = industriesData.find((i) => i.slug === slug);
   if (!ind) return { title: "Industry Not Found | Vipani" };
-  return {
+  return buildMetadata({
     title: `${ind.name} Technology Solutions | Vipani`,
-    description: ind.heroDescription,
-  };
+    description: metaDescription(firstSentence(ind.heroDescription), ind.heroHeadline, ind.heroDescription),
+    path: `/industries/${ind.slug}`,
+  });
 }
 
 export default async function IndustryDetailPage({ params }: Props) {
@@ -36,6 +39,21 @@ export default async function IndustryDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-background text-foreground antialiased flex flex-col">
+      <JsonLd
+        data={[
+          serviceSchema({
+            name: `${ind.name} technology solutions`,
+            serviceType: "Business technology consulting and implementation",
+            description: ind.heroDescription,
+            path: `/industries/${ind.slug}`,
+            offers: ind.recommendedServices.map((r) => r.title),
+          }),
+          breadcrumbSchema([
+            { name: "Customers & industries", path: "/customers" },
+            { name: ind.name, path: `/industries/${ind.slug}` },
+          ]),
+        ]}
+      />
       <Navbar />
 
       <div className="flex-1 pt-32 pb-24 md:pt-40 md:pb-32">

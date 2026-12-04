@@ -1,15 +1,17 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Users, Check, ArrowRight, BookOpen } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "CRM for Everyone: The Educational Guide | Vipani Resources",
   description:
-    "A vendor-neutral educational guide explaining Customer Relationship Management (CRM) architectures, pipeline stages, and integration with operations.",
-};
+    "A vendor-neutral guide to CRM: how it works, pipeline stages, and how it connects to sales and operations.",
+  path: "/resources/crm-guide",
+});
 
 export default function CrmGuidePage() {
   const sections = [

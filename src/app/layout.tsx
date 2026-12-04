@@ -4,46 +4,64 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/ibm-plex-mono/600.css";
 import "./globals.css";
+import { SITE, organizationSchema } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Vipani | Business Technology & Digital Solutions",
-  description:
-    "Vipani helps businesses grow with ERP solutions, website development, custom software, business automation, AI integrations, Meta ads, affiliate marketing, and IT services.",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "Vipani | ERP, Websites, Custom Software & Growth Marketing",
+    template: "%s",
+  },
+  description: SITE.description,
+  applicationName: SITE.name,
   keywords: [
-    "ERP implementation",
-    "business technology",
-    "digital transformation",
+    "ERP implementation company",
+    "Odoo ERPNext implementation",
+    "website development company Bengaluru",
     "custom software development",
-    "business automation",
-    "enterprise systems",
-    "VisPrisca",
-    "web development",
-    "cloud consulting",
+    "business process automation",
+    "AI automation for business",
+    "e-commerce development",
+    "cloud and DevOps services",
+    "UI/UX design agency",
+    "IT consulting",
     "Meta ads management",
-    "Facebook and Instagram ads",
-    "affiliate marketing",
+    "Facebook and Instagram ads agency",
+    "affiliate marketing agency",
+    "Vipani",
+    "Visprisca",
   ],
-  authors: [{ name: "Vipani — VisPrisca", url: "https://vipani.visprisca.com" }],
-  creator: "VisPrisca",
-  metadataBase: new URL("https://vipani.visprisca.com"),
+  authors: [{ name: "Vipani — Visprisca Private Limited", url: SITE.url }],
+  creator: SITE.legalName,
+  publisher: SITE.legalName,
+  category: "Business technology services",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Vipani | Business Technology & Digital Solutions",
-    description:
-      "Modernize operations, connect core business systems, and build scalable custom technology with Vipani — a VisPrisca company.",
-    url: "https://vipani.visprisca.com",
-    siteName: "Vipani",
+    title: "Vipani | ERP, Websites, Custom Software & Growth Marketing",
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vipani — business technology and growth marketing" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vipani | Business Technology & Digital Solutions",
-    description:
-      "Enterprise ERP, custom software, business automation, and digital experiences engineered for real operational growth.",
+    title: "Vipani | ERP, Websites, Custom Software & Growth Marketing",
+    description: SITE.description,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   icons: {
     icon: [
@@ -53,10 +71,10 @@ export const metadata: Metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  manifest: "/manifest.webmanifest",
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -73,6 +91,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-background text-foreground font-sans antialiased selection:bg-brand-500 selection:text-white">
+        <JsonLd data={organizationSchema()} />
         {children}
       </body>
     </html>

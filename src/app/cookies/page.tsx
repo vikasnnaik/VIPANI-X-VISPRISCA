@@ -1,14 +1,16 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Cookies Policy | Vipani — Visprisca Private Limited",
   description:
     "Overview of essential technical cookies and browser storage behavior on vipani.visprisca.com.",
-};
+  path: "/cookies",
+});
 
 export default function CookiesPage() {
   const sections = [

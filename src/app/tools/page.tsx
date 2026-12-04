@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calculator, CheckSquare, TrendingUp, Layers, HelpCircle, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-export const metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Free Business Technology Tools & Calculators | Vipani",
   description:
-    "Interactive calculators and operational assessments to evaluate website costs, calculate business automation ROI, and determine ERP implementation readiness.",
-};
+    "Free calculators: estimate website costs, calculate automation ROI, and check your ERP readiness — no sign-up needed.",
+  path: "/tools",
+});
 
 const tools = [
   {

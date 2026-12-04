@@ -1,4 +1,5 @@
 import React from "react";
+import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
@@ -6,11 +7,12 @@ import Footer from "@/components/layout/Footer";
 import { blogPosts } from "@/data/resources";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Articles & Insights | Vipani Business Technology",
   description:
     "Practical essays and technical insights on business systems, ERP architectures, custom software, digital commerce, and operational scale.",
-};
+  path: "/resources/blog",
+});
 
 export default function BlogIndexPage() {
   return (
